@@ -70,36 +70,63 @@ connector with those details.
 
 WEM Price Compare looks up retailer prices and checks a
 claimed price against its catalogue. Free, no account.
-Read-only: compare and verify prices, no checkout,
-no payment, no order. Checkout always completes on
-the retailer.
+No checkout, no payment, no order. The shopper buys on
+the retailer's site.
 
-Default currency is GBP. UK shops first.
+Retailers in many countries, each priced in its own
+currency. The catalogue today is concentrated in EUR,
+GBP and USD. Pass a currency when the shopper names one
+(GBP, USD, EUR); otherwise WEM uses GBP.
+
+Ten of the eleven tools are Read. `verify_offer` is a
+Write: it stores an evidence receipt on WEM's side.
+It is not a destructive write. It changes nothing at a
+shop and nothing in the user's accounts.
 
 ## Tools — 11, all over MCP
 
-- `search_products` — search by name or identifier:
-  barcode (EAN/UPC/GTIN), Amazon ASIN, MPN, merchant
-  SKU, WEM ID, or a `wem3.ai/pl/` URL.
-- `semantic_search` — search by a plain-language need,
-  for example "comfortable shoes for standing all day".
-- `get_categories` — electronics, fashion, beauty,
-  home, sports, collectibles.
-- `get_product` — needs `wem_id`, or `provider`
-  and `product_id`.
-- `compare_products` — lay 2 to 5 listings side by side.
-- `find_lowest_price` — pick one listing for a kind
-  of product within the shopper's constraints.
-- `compare_offers` — retailer offers for one product,
-  cheapest first, with a 90-day price-history low.
-  Needs `gtin`, `slug`, `wem_id`, or `title`.
-- `verify_offer` — check a claimed price for one
-  product at one retailer. Stores an evidence receipt.
-- `lookup_products` — look up to 20 identifiers at once.
-- `get_evidence_receipt` — fetch a receipt by id,
-  `wem-evr-` followed by 32 hex characters.
-- `search_promotions` — current promotions for the
-  shopper's market.
+| Tool | Access | What it does |
+|---|---|---|
+| `search_products` | Read | Search by name or identifier: barcode (EAN/UPC/GTIN), Amazon ASIN, MPN, merchant SKU, WEM ID, or a `wem3.ai/pl/` URL. |
+| `semantic_search` | Read | Search by a plain-language need, for example "comfortable shoes for standing all day". |
+| `get_categories` | Read | Electronics, fashion, beauty, home, sports, collectibles. |
+| `get_product` | Read | One product. Needs `wem_id`, or `provider` and `product_id`. |
+| `compare_products` | Read | Lay 2 to 5 listings side by side. |
+| `find_lowest_price` | Read | Pick one listing for a kind of product within the shopper's constraints. |
+| `compare_offers` | Read | Retailer offers for one product, cheapest first, with a 90-day price-history low. Needs `gtin`, `slug`, `wem_id`, or `title`. |
+| `verify_offer` | Write | Check a claimed price for one product at one retailer. Stores an evidence receipt on WEM's side when the claim can be checked, and returns its id. |
+| `lookup_products` | Read | Look up to 20 identifiers at once. |
+| `get_evidence_receipt` | Read | Fetch a receipt by id, `wem-evr-` followed by 32 hex characters. |
+| `search_promotions` | Read | Current promotions for the shopper's market. |
+
+### Side effects
+
+- Every call is logged as the method, the tool name,
+  which assistant sent it (`X-Wem-Client`, or the
+  User-Agent family), the outcome and how long it
+  took. The log does not keep the search text, the
+  IP address or the raw User-Agent.
+- A shopping search also adds one to a daily count
+  of category and outcome (nothing found, one shop,
+  or a comparison). That count has no search terms
+  and no caller.
+- `verify_offer`, when it can check the claim, writes
+  the receipt above. When it cannot, it records the
+  identifier that was asked for, with no caller and
+  no price. Nothing is written at the shop.
+
+### Errors
+
+A tool that fails returns `isError: true`, a short
+explanation, and `_meta["wem/reason"]`. Reasons
+include `quota_denied` (over the limit below) and
+`timed_out` (the lookup did not finish; that is not
+"no such product"). A JSON-RPC error is a protocol
+fault, not a product result.
+
+`verify_offer` answers a claim it cannot check with
+a verdict, `unknown_product` or `not_at_retailer`,
+and `isError` false. It does not invent a price.
 
 ## Try it
 
@@ -131,8 +158,8 @@ at checkout.
   called cheapest, or enter a saving.
 - `verified: true` means WEM recently observed
   that price at the retailer. `verified: false`
-  means indicative, or a live listing not resolved
-  to a catalogue product.
+  means indicative, or a listing not resolved to a
+  catalogue product.
 - Identity is separate from price: `exact` is a
   barcode match, `catalogued` is a WEM key,
   `inferred` is matched by name, MPN, or SKU.
@@ -145,15 +172,17 @@ at checkout.
 
 ## Limits
 
-- 60 requests per minute per IP; 500 live product
+- 60 requests per minute per IP; 500 retailer
   lookups per day per IP, 1000 per day total for
   retailer APIs. Catalogue reads, categories,
   receipts, and promotions: 500 per IP per day.
+  Over the limit, the tool returns `isError: true`
+  and `_meta["wem/reason"]` is `quota_denied`.
 - Server: wem-marketplace v1.0.4. Protocol
   2025-06-18, 2025-03-26, 2024-11-05. Stateless,
   no Mcp-Session-Id required.
-- A live search can time out after 9s on WEM's
-  side. That is not "no product". Use
+- A search can time out after 9s on WEM's side.
+  That is not "no product". Use
   `compare_offers` by GTIN for a deterministic
   check, and give the shopper the WEM search link
   if a name search times out:

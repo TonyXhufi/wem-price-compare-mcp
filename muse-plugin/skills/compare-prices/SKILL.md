@@ -12,7 +12,7 @@ Call WEM's tools on https://wem3.ai/api/mcp. WEM never takes payment. The shoppe
 - A barcode, a `wem3.ai/pl/` link, or a specific model name: `compare_offers`. Pass a model name as `title`. A title match is inferred, not a barcode match. Say so when `identity.strength` is `inferred`.
 - A loose description: `search_products`.
 - "What is the cheapest match?" for a loose description: `find_lowest_price`. For a named model, use `compare_offers` with `title` first.
-- A price quoted from somewhere else: `verify_offer`.
+- A price quoted from somewhere else: `verify_offer`. This stores an evidence receipt on WEM's side. It changes nothing at the shop.
 
 ## How to answer
 

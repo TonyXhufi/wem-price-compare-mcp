@@ -5,7 +5,9 @@
 Compare retail prices across partner retailers from inside Claude, ChatGPT,
 Cursor, Gemini CLI, or any Model Context Protocol client.
 
-Free, read-only, no account, no API key.
+Free, no account, no API key. Ten tools are read-only.
+`verify_offer` stores an evidence receipt on WEM's side
+and changes nothing at a shop.
 
 ```
 https://wem3.ai/api/mcp
@@ -79,7 +81,10 @@ Rate limits are shared between the two — both spend the same retailer quota.
 
 ## Tools
 
-Eleven read-only tools. None of them write, purchase, or take payment.
+Eleven tools. None of them purchase or take payment. Ten are
+read-only. `verify_offer` is a write: it stores an evidence
+receipt on WEM's side and changes nothing at a shop or in the
+user's accounts. It is not a destructive write.
 
 | Tool | What it does |
 |---|---|
@@ -90,7 +95,7 @@ Eleven read-only tools. None of them write, purchase, or take payment.
 | `compare_products` | Compare 2–5 products side by side |
 | `find_lowest_price` | Single lowest-priced match under stated constraints |
 | `compare_offers` | Multi-retailer offers for one product, cheapest first, with a 90-day price-history low |
-| `verify_offer` | Check whether a price claim is still true before repeating it |
+| `verify_offer` | Write. Check whether a price claim is still true before repeating it. Stores an evidence receipt on WEM's side |
 | `get_evidence_receipt` | Look up the receipt a `verify_offer` call returned |
 | `search_promotions` | Current sales from WEM's affiliate retailers, with dates |
 | `get_categories` | Category taxonomy with approximate price ranges |
@@ -134,8 +139,10 @@ Prices returned are indicative, not live quotes. The retailer sets the final
 price at checkout, and WEM never takes payment — users always complete the
 purchase on the retailer's own site.
 
-WEM is funded by disclosed affiliate commission, and links returned by these
-tools are affiliate-tracked at no extra cost to the buyer.
+WEM is funded by disclosed affiliate commission. Some links are
+affiliate-tracked, at no extra cost to the buyer. A row with
+`affiliate: false` earns WEM nothing. The disclosure on the result
+says which.
 
 - Disclosure: <https://wem3.ai/disclosure>
 - Privacy: <https://wem3.ai/privacy>
