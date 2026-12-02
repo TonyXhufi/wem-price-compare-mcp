@@ -8,7 +8,7 @@ Server: `https://wem3.ai/api/mcp` (Streamable HTTP, auth none).
 
 ## Install the power
 
-Kiro → Powers → Add Custom Power → Import power from a folder, and choose this folder. Or, once this folder is on the public repo, Import power from GitHub.
+Kiro → Powers → Add Custom Power → Import power from GitHub, and use this repository. The power is the `kiro-plugin` folder.
 
 The power is Agent Plugins 1.0: `plugin.json`, `mcp.json`, `skills/compare-prices/SKILL.md`, and `dev.kiro/INSTRUCTIONS.md`. Kiro loads it when a prompt matches the keywords in `plugin.json` (price, compare, cheapest, retailer, shopping, barcode).
 
@@ -27,15 +27,15 @@ The badge above adds the remote server without the skill. The same config by han
 }
 ```
 
-## Registry
+## Privacy Policy
 
-The listing form is [kiro.dev/registry/submit](https://kiro.dev/registry/submit/). Paste text is in `integrations/kiro/CONNECTOR_SUBMISSION.md` in the WEM monorepo. The form wants a public GitHub URL, so this folder has to be on `TonyXhufi/wem-price-compare-mcp` before that submit. A copy in this repository is not the listing.
+https://wem3.ai/privacy
 
-## Privacy / terms
+## Support
 
-- Privacy: https://wem3.ai/privacy
-- Terms: https://wem3.ai/terms
-- Affiliate disclosure travels with every priced reply (`disclosure` field)
+https://wem3.ai/contact — info@wem3.ai
+
+Terms: https://wem3.ai/terms. Affiliate disclosure travels with every priced reply (`disclosure` field).
 
 ## License
 

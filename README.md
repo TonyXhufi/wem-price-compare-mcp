@@ -146,7 +146,8 @@ affiliate-tracked, at no extra cost to the buyer. A row with
 says which.
 
 - Disclosure: <https://wem3.ai/disclosure>
-- Privacy: <https://wem3.ai/privacy>
+- Privacy Policy: <https://wem3.ai/privacy>
+- Support: <https://wem3.ai/contact> (info@wem3.ai)
 - Setup guide: <https://wem3.ai/extension/ai>
 
 ## Registry

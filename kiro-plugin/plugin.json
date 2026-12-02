@@ -5,6 +5,7 @@
   "description": "Compare a product's price across retailers and check a price claim before repeating it. Free, read-only, no account.",
   "author": {
     "name": "WEM3 LTD",
+    "email": "info@wem3.ai",
     "url": "https://wem3.ai"
   },
   "homepage": "https://wem3.ai/extension/ai",
