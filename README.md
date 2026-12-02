@@ -60,6 +60,7 @@ Each of these is a plugin directory in this repository, on the same server:
 - Muse Code: [`muse-plugin/settings.json`](muse-plugin/settings.json)
 - Mistral: [`mistral-plugin/`](mistral-plugin/)
 - GitHub Copilot: `copilot plugin install TonyXhufi/wem-price-compare-mcp:copilot-plugin`
+- Kiro: [`kiro-plugin/`](kiro-plugin/) (Agent Plugins power; the folder is the power to import)
 
 Gemini CLI installs from `https://github.com/TonyXhufi/wem-gemini-extension`.
 
